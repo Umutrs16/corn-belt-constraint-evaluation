@@ -1,0 +1,23 @@
+_base: default.yaml
+
+study:
+  states: [IA, IL, IN, MN, NE, SD]
+  phase1_states: [IA, IL, IN, MN, NE, SD]
+  cutoffs: ["08-01"]
+
+model:
+  d_model: 64
+  n_layers: 2
+  gat_layers: 1
+  n_heads: 4
+
+train:
+  max_epochs: 8
+  patience: 4
+  seeds: [42]
+
+demo:
+  n_counties_per_state: 12
+  n_years: 8
+  epochs: 8
+  seed: 42

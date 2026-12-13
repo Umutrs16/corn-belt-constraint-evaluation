@@ -1,0 +1,11 @@
+{
+  "n_test": 463,
+  "core_model": "no_graph",
+  "core_r2_mean_of_seeds": 0.6358785075669898,
+  "core_rmse_mean_of_seeds": 1309.2807311037075,
+  "graph_ext_r2_mean_of_seeds": 0.6114204290256948,
+  "graph_ext_rmse_mean_of_seeds": 1352.8216227727414,
+  "graph_ext_rmse_ensemble": 1315.1681132291585,
+  "note": "Table 4/\u4e3b\u7ed3\u679c\u7528 mean_of_per_seed_metrics\u3002\u65e7\u88689\u5168\u90e8\u6d4b\u8bd5\u7528 ensemble_then_metrics\uff0c\u56e0\u6b64 1315\u22601353\u3002\u7981\u6b62\u6df7\u7528\u3002",
+  "asserts_ok": true
+}

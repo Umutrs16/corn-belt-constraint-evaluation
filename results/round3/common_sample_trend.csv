@@ -1,0 +1,14 @@
+model,n,rmse,rmse_mean_of_seeds,seeds,skill_vs_shrinkage
+shrinkage_trend,1133,993.9254456716516,,,
+core,1133,,1180.9760656140697,3.0,
+historical_mean,1133,,1261.0193559138784,1.0,
+matched_linear,1133,,1059.1657930337897,3.0,
+temporal,1133,,1186.6337645161777,3.0,
+xgb_fixed,1133,,1141.327135063495,3.0,
+xgb_tuned,1133,,1184.0137378096388,3.0,
+core_skill,1133,,,,-0.413924163572358
+historical_mean_skill,1133,,,,-0.6096664313349691
+matched_linear_skill,1133,,,,-0.13606900999547236
+temporal_skill,1133,,,,-0.42857673982979144
+xgb_fixed_skill,1133,,,,-0.3188758860220134
+xgb_tuned_skill,1133,,,,-0.41922240551090795

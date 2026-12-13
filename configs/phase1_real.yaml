@@ -1,0 +1,29 @@
+# Real-data run: 6 Corn Belt states, 2017-2022 public NASS labels (CropNet).
+# 2023-2024 labels are not in the public CropNet dump; keep them out of the test set.
+_base: default.yaml
+
+study:
+  states: [IA, IL, IN, MN, NE, SD]
+  phase1_states: [IA, IL, IN, MN, NE, SD]
+  years: [2017, 2018, 2019, 2020, 2021, 2022]
+  cutoffs: ["06-15", "07-01", "07-15", "08-01"]
+  primary_cutoff: "08-01"
+
+splits:
+  train_years: [2017, 2018, 2019, 2020]
+  val_years: [2021]
+  test_years: [2022]
+  loso_states: [IA, IL, NE, MN]
+  spatiotemporal:
+    state: NE
+    year: 2022
+
+gee:
+  export_s2: false
+  export_aef: false
+
+train:
+  max_epochs: 80
+  patience: 16
+  lr: 2.0e-3
+  seeds: [42, 43, 44]

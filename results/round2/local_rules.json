@@ -1,0 +1,10 @@
+{
+  "trend_years": "2000 through the year before the target year",
+  "shrinkage": "b = (1-w) county slope + w state slope, w = 8/(8+n)",
+  "phenology_classes": {
+    "pre": "<25",
+    "mid": "25 to 75",
+    "post": ">75"
+  },
+  "phenology_rule": "latest week ending on or before the cutoff"
+}

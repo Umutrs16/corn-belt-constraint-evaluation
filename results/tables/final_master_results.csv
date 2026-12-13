@@ -1,0 +1,38 @@
+family,claim,r2,rmse,n,protocol,source,role,ci025,ci975,p_core_better
+main,AgriGov-PINN-Core,0.686242,1215.8775,463.0,mean_of_per_seed_metrics,cutoff_unweighted_core_preds.csv:08-01,official_main,,,
+legacy_leak,legacy_gqs_covariate_core,0.647644,1287.2235,463.0,mean_of_per_seed_metrics,gqs_sensitivity.csv:unweighted,retired_gqs_still_in_residual_head,,,
+main,Core+GQS-weight,0.635879,1309.2807,463.0,mean_of_per_seed_metrics,master_results.csv:no_graph,negative_weighting,,,
+main,Graph Extension,0.61142,1352.8216,463.0,mean_of_per_seed_metrics,master_results.csv:full,negative_graph,,,
+main,Temporal,0.575533,1413.1351,463.0,mean_of_per_seed_metrics,ortho_temporal_test.csv,ablation,,,
+main,historical_mean,0.607496,1359.9487,463.0,mean_of_per_seed_metrics,master_results.csv:historical_mean,baseline,,,
+main,xgboost,0.595462,1380.6399,463.0,mean_of_per_seed_metrics,master_results.csv:xgboost,baseline,,,
+legacy_confounded,Graph-NoPhys,0.504377,1528.0197,463.0,mean_of_per_seed_metrics,master_results.csv:no_phys,do_not_use_as_core_minus_phys,,,
+legacy_confounded,old_NoGov,0.596156,1379.152,463.0,mean_of_per_seed_metrics,master_results.csv:no_gov,gqs_feature_off_weight_still_on,,,
+cutoff_scan,06-15,0.572834,1418.6672,463.0,mean_of_per_seed_metrics,cutoff_common_counties.csv,within_scan_only,,,
+cutoff_scan,07-01,0.593882,1377.8809,463.0,mean_of_per_seed_metrics,cutoff_common_counties.csv,within_scan_only,,,
+cutoff_scan,07-15,0.643823,1295.1636,463.0,mean_of_per_seed_metrics,cutoff_common_counties.csv,within_scan_only,,,
+cutoff_scan,08-01_scan_not_table4,0.666995,1251.6643,463.0,mean_of_per_seed_metrics,cutoff_common_counties.csv,other_cube_snapshot_linear_gqs,,,
+cutoff_unweighted_core,06-15,0.544111,1465.4622,463.0,mean_of_per_seed_metrics,cutoff_unweighted_common.csv,within_scan_only_matches_core_def,,,
+cutoff_unweighted_core,07-01,0.661738,1262.1804,463.0,mean_of_per_seed_metrics,cutoff_unweighted_common.csv,within_scan_only_matches_core_def,,,
+cutoff_unweighted_core,07-15,0.62107,1335.6789,463.0,mean_of_per_seed_metrics,cutoff_unweighted_common.csv,within_scan_only_matches_core_def,,,
+cutoff_unweighted_core,08-01_equals_table4,0.686242,1215.8775,463.0,mean_of_per_seed_metrics,cutoff_unweighted_common.csv,official_main_same_run,,,
+cutoff_bootstrap,07-01 vs 08-01,,46.3,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_cutoff_unweighted.csv,ci_includes_0,-1.46,97.91,
+cutoff_bootstrap,07-15 vs 07-01,,73.5,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_cutoff_unweighted.csv,ci_excludes_0,37.08,110.97,
+loso_NE,Temporal,,1952.6894,422.0,mean_of_per_seed_metrics,loso_orthogonal.csv,spatial_ood,,,
+loso_NE,+Physics Core,,2700.7326,422.0,mean_of_per_seed_metrics,loso_orthogonal.csv,spatial_ood,,,
+loso_NE,+GQS-weight,,3103.1482,422.0,mean_of_per_seed_metrics,loso_orthogonal.csv,spatial_ood,,,
+loso_NE,+Graph,,3087.8677,422.0,mean_of_per_seed_metrics,loso_orthogonal.csv,spatial_ood,,,
+bootstrap,Core vs historical_mean,,-144.07114259122045,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_core.csv,same_protocol_as_table4,-231.79176583862832,-49.23372649485354,0.998
+bootstrap,Core vs xgboost,,-164.76243472777446,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_core.csv,same_protocol_as_table4,-221.2009535863115,-108.46847874242445,1.0
+bootstrap,Core vs Graph Extension,,-136.94411440502267,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_core.csv,same_protocol_as_table4,-212.61431519277826,-65.46004484370914,1.0
+bootstrap,Core vs Core+GQS-weight,,-93.40322273598849,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_core.csv,same_protocol_as_table4,-146.23563661165502,-45.43415899614849,1.0
+bootstrap,Core vs Temporal,,-197.25763414384437,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_core.csv,same_protocol_as_table4,-291.1760841477022,-108.80323978690076,1.0
+bootstrap,Core vs legacy_gqs_covariate_core,,-71.34601902550185,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_core.csv,same_protocol_as_table4,-109.9326751698087,-35.2223075885959,1.0
+bootstrap,Core+GQS-weight vs Graph Extension,,-43.54089166903418,463.0,mean_of_per_seed_metrics_county_bootstrap,bootstrap_core.csv,same_protocol_as_table4,-109.19187400879282,20.040860662528306,0.916
+core_subset,all_test,0.6862417506735105,1215.877508367719,463.0,mean_of_per_seed_metrics,extreme_subset_core.csv,final_core,,,
+core_subset,extreme_heat,0.5204421874648757,1624.4374466423144,116.0,mean_of_per_seed_metrics,extreme_subset_core.csv,final_core,,,
+core_subset,not_extreme_heat,0.6676866138886418,1044.1038357497143,347.0,mean_of_per_seed_metrics,extreme_subset_core.csv,final_core,,,
+core_subset,low_et_pet,0.5041272685543717,1713.5312656068338,116.0,mean_of_per_seed_metrics,extreme_subset_core.csv,final_core,,,
+core_subset,not_low_et_pet,0.5201518553059695,995.4536866749345,347.0,mean_of_per_seed_metrics,extreme_subset_core.csv,final_core,,,
+uncertainty,Core raw 90% coverage,,0.9215262778977681,,,uncertainty_core.csv,final_core,,,
+uncertainty,Core GQS-sigma corr,,0.10195991005810985,,,uncertainty_core.csv,final_core,,,

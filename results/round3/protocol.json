@@ -1,0 +1,44 @@
+{
+  "locked_at": "2026-12-10T01:10:00+08:00",
+  "purpose": "Targeted revision after the 10 December 2026 review. No new network. Frozen 28 September predictions and the bits-0-2 mask exports are not overwritten.",
+  "qc": {
+    "old_rule_kept_as_labeled": "bits 0-2 equal to 0 on every product. Bit 1 is the Terra/Aqua sensor flag, so this rule can drop Aqua FPAR.",
+    "corrected_rule": {
+      "source": "Earth Engine band pages for MCD15A3H.061 FparLai_QC, MOD17A2HGF.061 Psn_QC and MOD16A2GF.061 ET_QC, read 2026-12-10",
+      "bit0_modland": 0,
+      "bit1_sensor": "not used",
+      "bit2_dead_detector": 0,
+      "bits3_4_cloud": 0,
+      "bits5_7_confidence": [0, 1]
+    },
+    "cross": ["county_noqc_already_exported", "county_qc", "weight_2012_2016_noqc", "weight_2012_2016_qc"],
+    "area_fraction": "30 m CDL corn mean reduced to 500 m with reduceResolution. Not a nearest-neighbour sample.",
+    "sameyear": "target-year CDL area fraction, retrospective only, not an in-season input"
+  },
+  "effects": {
+    "simple_T": "E10-E00",
+    "simple_W": "E01-E00",
+    "marginal_T": "((E10-E00)+(E11-E01))/2",
+    "marginal_W": "((E01-E00)+(E11-E10))/2",
+    "interaction": "E11-E10-E01+E00",
+    "bootstrap": "2000 draws, seed 42, one stream for all five statistics",
+    "holm": "sensitivity only; frozen intervals stay uncorrected"
+  },
+  "trend_residual": {
+    "Y": "trend_shrinkage + anomaly",
+    "trend": "2000 through the year before the target, shrinkage rules already locked in results/round2/local_rules.json",
+    "models": ["trend", "trend_plus_xgb_fixed", "trend_plus_gpp_neither", "trend_plus_gpp_temperature", "trend_plus_gpp_moisture", "trend_plus_gpp_both"],
+    "anomaly_intercept_init": 0,
+    "information_boundary": "no yield from the target year or later enters the trend or the training label"
+  },
+  "seeds_stability": "August factorial, seeds 42-51, reported beside the locked 3-seed table, not as a replacement",
+  "c61_window": {"train": [2021, 2022], "val": 2023, "test": [2024, 2025], "role": "version-consistency sensitivity, not the main test"},
+  "ohio_factorial": "four GPP cells, train six states 2017-2021, early-stop 2022, test Ohio 2023-2025",
+  "rolling_mask": {
+    "specified_before_metrics": "2026-12-10T01:40:00+08:00",
+    "weight": "mean 500 m corn-area fraction over the five CDL years before the target year; the target year is excluded",
+    "qc": "same corrected rule as the QC cross",
+    "comparison": "paired with the fixed 2012-2016 area fraction that uses the same corrected QC",
+    "role": "labeled extension; does not replace Table 5 or Table 7"
+  }
+}

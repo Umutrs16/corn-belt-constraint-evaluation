@@ -1,0 +1,20 @@
+# Fast path: MODIS + ERA5, no full S2 / AlphaEarth / GAT
+_base: default.yaml
+
+study:
+  states: [IA, IL, IN, MN, NE, SD]
+
+gee:
+  export_s2: false
+  export_aef: false
+  s2_scale_m: 60
+
+model:
+  use_graph: false
+  use_aef: false
+  n_layers: 2
+  d_model: 96
+
+train:
+  max_epochs: 50
+  seeds: [42]

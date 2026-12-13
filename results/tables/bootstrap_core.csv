@@ -1,0 +1,8 @@
+protocol,n,n_boot,rmse_diff_mean,rmse_diff_ci025,rmse_diff_ci975,p_rmse_a_better,model_a,model_b,point_delta_main_protocol
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-143.60070231796422,-231.79176583862832,-49.23372649485354,0.998,Core,historical_mean,-144.07114259122045
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-164.3506359747955,-221.2009535863115,-108.46847874242445,1.0,Core,xgboost,-164.76243472777446
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-136.18279899215645,-212.61431519277826,-65.46004484370914,1.0,Core,Graph Extension,-136.94411440502267
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-92.97289454139798,-146.23563661165502,-45.43415899614849,1.0,Core,Core+GQS-weight,-93.40322273598849
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-196.888336168825,-291.1760841477022,-108.80323978690076,1.0,Core,Temporal,-197.25763414384437
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-71.05103216089866,-109.9326751698087,-35.2223075885959,1.0,Core,legacy_gqs_covariate_core,-71.34601902550185
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-43.20990445075848,-109.19187400879282,20.040860662528306,0.916,Core+GQS-weight,Graph Extension,-43.54089166903418

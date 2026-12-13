@@ -1,0 +1,19 @@
+{
+  "official_test_n": 463,
+  "official_train_n": 1779,
+  "official_val_n": 407,
+  "current_cube_0801_rows": 2649,
+  "current_cube_0801_test_n": 463,
+  "current_cube_aef_cols": 64,
+  "dynamic_feature_cols": 96,
+  "gqs_unweighted_feature_hash": "abc2dfc5b548f336",
+  "current_cube_0801_2022_feature_hash": "57eab1666626c9c6",
+  "feature_hash_match": false,
+  "cutoff_scan_0801_rmse": 1251.66,
+  "cutoff_scan_weighting": "linear GQS (ablation=core)",
+  "official_core_rmse": 1215.88,
+  "official_core_source": "cutoff_unweighted_core_preds.csv:08-01",
+  "legacy_gqs_covariate_rmse": 1287.22,
+  "official_weighted_rmse": 1309.28,
+  "note": "Official Table-4 Core is cutoff-scan unweighted 08-01 (GQS slot = ones; no P/C/A/NASS area covariates). Legacy 1287 still ingested sample-specific GQS and is retired. 1252 is the same cube under linear GQS weighting and must not enter Table 4. Compare 1252 to official weighted 1309 (same weighting, different snapshot)."
+}

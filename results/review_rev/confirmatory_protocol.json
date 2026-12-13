@@ -1,0 +1,62 @@
+{
+ "frozen_at": "2026-09-28T07:35:47+08:00",
+ "cube": "rev_confirm (strict L1 window; SOLUS under t-1 CDL; same exporter code for 2023-2025)",
+ "train_years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "early_stop_year": 2022,
+ "test_years": [
+  2023,
+  2024,
+  2025
+ ],
+ "cutoffs": [
+  "08-01 (primary)",
+  "07-01 (secondary)"
+ ],
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "models": {
+  "Core": "core (Temporal Transformer + V1 physics path + heteroscedastic head, no GQS/GAT/AEF)",
+  "Temporal": "same encoder, direct head",
+  "matched_linear": "same encoder, unconstrained 10-parameter GPP/ET-PET dual head (no f_T, additive stress)",
+  "historical_mean": "county mean 2017-2021",
+  "xgb_fixed": {
+   "n_estimators": 400,
+   "max_depth": 6,
+   "learning_rate": 0.05,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  "xgb_tuned": "40-config random search on 2022, seed 2026"
+ },
+ "primary_metric": "mean-of-per-seed RMSE (kg/ha), per test year and pooled",
+ "primary_comparisons": [
+  "Core vs Temporal",
+  "Core vs matched_linear",
+  "Core vs historical_mean",
+  "Core vs xgb_tuned"
+ ],
+ "inference": "paired bootstrap over counties (2000 draws, seed 42) and k-means spatial blocks (30), per-seed RMSE averaged in every draw",
+ "labels": "CropNet/NASS for 2017-2022 (development snapshot); NASS Quick Stats bulk qs.crops_20260926 for 2023-2025",
+ "rule": "run once after this file is written; no model, feature or hyper-parameter change afterwards",
+ "code_sha256": {
+  "revlib.py": "74b763e947a7f7f423c6efe8579e43414126da04a6522661941bd9d37b673f59",
+  "run_review_revision.py": "a9754432e40b283734e8657bf99861c9f04c598ab229880d48c98dcf2aee2015",
+  "agrigov_pinn.py": "c9658e375b18f431285b2b70ae9becf1ab25faf591da1f66a91caee2038dc561",
+  "physics.py": "2bd14da64531a8faed448569b8551e0718a0057f03ad1214450e267fabade875",
+  "losses.py": "949f9a2c4896bcd1b2b0e8a13fbb086227045f94f029e997dd6add342d7a66dc",
+  "dataset.py": "501e38b1113bcb5abddb7c5ac21a20de088108b96628033dcdf92ba3494a28d5",
+  "phase1_real.yaml": "2f0ca2504fe30fefb18ee526f3c7bd4d3755cc63ed0d5ac199d7aac72e689596",
+  "default.yaml": "5cba846646825dcba72b6fe3e9b6c6e5ba2e807ed2068123c889b49688b2f8c4"
+ },
+ "executed_at": "2026-09-28T07:41:30+08:00",
+ "runtime_s": 332.0
+}

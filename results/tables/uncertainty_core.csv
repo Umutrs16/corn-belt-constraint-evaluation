@@ -1,0 +1,2 @@
+coverage_90,mean_width,err_sigma_corr,gqs_sigma_corr,protocol,model
+0.9215262778977681,4483.132454812226,0.002448943366245543,0.10195991005810985,mean_of_per_seed_metrics,core_noleak

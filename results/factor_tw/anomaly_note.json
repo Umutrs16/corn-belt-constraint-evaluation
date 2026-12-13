@@ -1,0 +1,7 @@
+{
+  "source": "C:\\Users\\3SOBS\\Desktop\\AI\u8bba\u6587\u6bd4\u8d5b\\results\\review_rev\\preds\\confirm_rev_confirm.csv",
+  "reference": "county training-year mean, global training mean if the county is unseen",
+  "bias": "prediction minus observed yield",
+  "skill": "1 - mean_seed(MSE) / MSE of the historical-mean baseline",
+  "purity": "CDL corn area divided by county area; predictors were not re-extracted under a corn mask"
+}

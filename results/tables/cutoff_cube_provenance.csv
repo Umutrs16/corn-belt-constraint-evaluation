@@ -1,0 +1,11 @@
+item,official_cube,cutoff_scan_cube
+n_train,1779,"same years, rebuilt file"
+n_val,407,"same years, rebuilt file"
+n_test_0801,463,463
+AEF columns stored,0,64
+AEF used by Core,False,False
+GQS weighting at 08-01,none (final Core; GQS slot=ones),linear (old scan) / none (Table 4)
+08-01 RMSE,1216,weighted 1252 / official 1216
+comparable 08-01 (both linear GQS),1309,1252
+dynamic feature hash,abc2dfc5b548f336,57eab1666626c9c6
+seeds,42/43/44,42/43/44

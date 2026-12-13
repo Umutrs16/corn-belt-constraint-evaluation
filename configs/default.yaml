@@ -1,0 +1,141 @@
+project:
+  name: AgriGov-PINN
+  gee_project: hallowed-chain-458005-g9
+  drive_folder: AgriGovPINN_exports
+  seed: 42
+  version: "1.0.0"
+
+study:
+  states: [IA, IL, IN, MN, NE, SD, ND, MO, KS, WI, OH, MI]
+  phase1_states: [IA, IL, IN, MN, NE, SD]
+  years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  cutoffs: ["07-01", "07-15", "08-01", "08-15", "09-01"]
+  primary_cutoff: "08-01"
+  season_start: "04-01"
+  corn_cdl_class: 1
+
+state_fips:
+  IA: "19"
+  IL: "17"
+  IN: "18"
+  MN: "27"
+  NE: "31"
+  SD: "46"
+  ND: "38"
+  MO: "29"
+  KS: "20"
+  WI: "55"
+  OH: "39"
+  MI: "26"
+
+gdd:
+  tbase_c: 10.0
+  tupper_c: 30.0
+  bins: [0, 250, 500, 750, 1000, 1250, 1500, 1750, 2000]
+  heatwave_tmax_c: 32.0
+  drought_vpd_kpa: 1.8
+
+gee:
+  s2_scale_m: 30
+  s2_tile_scale: 4
+  s2_cloud_score_min: 0.60
+  modis_scale_m: 500
+  era5_scale_m: 11132
+  cdl_scale_m: 30
+  solus_scale_m: 100
+  aef_scale_m: 250
+  s2_collection: COPERNICUS/S2_SR_HARMONIZED
+  csplus_collection: GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED
+  cdl_collection: USDA/NASS/CDL
+  lai_collection: MODIS/061/MCD15A3H
+  gpp_collection: MODIS/061/MOD17A2HGF
+  et_collection: MODIS/061/MOD16A2GF
+  era5_collection: ECMWF/ERA5_LAND/DAILY_AGGR
+  solus_collection: USDA/SOLUS100/V0
+  aef_collection: GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL
+  counties_asset: TIGER/2018/Counties
+  export_s2: true
+  export_aef: true
+
+governance:
+  alpha: 1.0
+  beta: 1.0
+  gamma: 1.0
+  purity_threshold: 0.25
+  min_harvested_ha: 500.0
+  weight_floor: 0.5
+  yield_unit: kg/ha
+  bu_acre_to_kg_ha: 62.7675
+  acre_to_ha: 0.404685642
+
+splits:
+  train_years: [2017, 2018, 2019, 2020, 2021]
+  val_years: [2022]
+  test_years: [2023, 2024]
+  loso_states: [IA, IL, NE, MN]
+  spatiotemporal:
+    state: NE
+    year: 2024
+
+features:
+  s2: [ndvi, evi, ndre, gndvi, lswi, nirv]
+  s2_stats: [median, p25, p75, std, coverage]
+  modis: [lai, fpar, gpp, et, pet, et_pet]
+  era5: [gdd, precip, tmean, tmax, vpd, srad, sm_0_7, sm_0_28, heatwave_days, dry_days]
+  soil: [soc_5, ph_15, clay_15, sand_15, bd_15]
+  aef_dim: 64
+  aef_pca_dim: 12
+
+model:
+  name: agrigov_pinn
+  d_model: 128
+  n_heads: 4
+  n_layers: 3
+  dropout: 0.15
+  gat_layers: 2
+  gat_heads: 4
+  mlp_hidden: 128
+  use_graph: true
+  use_physics: true
+  use_gqs: true
+  use_aef: true
+  use_uncertainty: true
+  physics_version: v1
+
+loss:
+  lambda_phys: 0.20
+  lambda_mono: 0.10
+  lambda_range: 0.05
+  lambda_res: 0.05
+  lambda_unc: 0.10
+  huber_delta: 1.0
+  warmup_epochs: 10
+  gqs_mode: linear
+  gqs_eta: 1.0
+  gqs_eps: 0.0
+
+train:
+  batch_years: true
+  max_epochs: 80
+  patience: 15
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  seeds: [42, 43, 44]
+  grad_clip: 5.0
+  num_workers: 0
+
+baselines:
+  models: [historical_mean, linear_trend, random_forest, xgboost, lightgbm, lstm, temporal_transformer]
+
+evaluation:
+  n_bootstrap: 1000
+  pi_level: 0.90
+  extreme_heatwave_days: 8
+  extreme_et_pet: 0.55
+  counterfactual_delta: 0.10
+
+demo:
+  n_counties_per_state: 24
+  n_years: 8
+  epochs: 25
+  seed: 42

@@ -1,0 +1,47 @@
+{
+ "n_files": 156,
+ "by_column": {
+  "gpp": {
+   "n": 96,
+   "first_mtime": "2026-09-11 00:54:50",
+   "last_mtime": "2026-09-11 03:14:33",
+   "cutoffs": {
+    "0615": 36,
+    "0701": 30,
+    "0715": 30
+   }
+  },
+  "mean": {
+   "n": 60,
+   "first_mtime": "2026-09-10 23:00:42",
+   "last_mtime": "2026-09-10 23:54:09",
+   "cutoffs": {
+    "0701": 6,
+    "0715": 6,
+    "0801": 36,
+    "0815": 6,
+    "0901": 6
+   }
+  }
+ },
+ "paired_mean_vs_gpp": {
+  "n_pairs": 9108,
+  "max_abs_diff": 1.0408340855860843e-16
+ },
+ "defect_code": "src/data/ingest_gee.py: rename mean->gpp only if 'gpp' not in concatenated columns",
+ "fix_code": "scripts/build_revision_cubes.py: gpp = gpp.fillna(mean) when both columns exist",
+ "missing_by_cube": {
+  "real": {
+   "n": 10596,
+   "n_gpp_missing": 3753
+  },
+  "rev_orig": {
+   "n": 10596,
+   "n_gpp_missing": 3753
+  },
+  "rev_strict": {
+   "n": 10596,
+   "n_gpp_missing": 0
+  }
+ }
+}

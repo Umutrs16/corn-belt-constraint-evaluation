@@ -1,0 +1,17 @@
+{
+  "name": "mask_nrt_ohio_extension",
+  "locked_at": "2026-12-09T23:47:25+08:00",
+  "replaces_frozen_results": false,
+  "mask": "weighted = 2012-2016 CDL corn frequency times good-QC pixels; pure50 = mean inside frequency >= 0.5 and good QC. August stages replaced. July untouched.",
+  "nrt": "August GPP only, county mean, no QC, no mask. Collection 6 for 2017-2020 and collection 061 for 2021-2025. ET and PET stay gap-filled.",
+  "ohio": "train six states 2017-2021, early-stop 2022, test Ohio 2023-2025. County-mean MODIS, no maize mask. Harvested area >= 500 ha. gqs set to 1 and not used.",
+  "factorial_formula": "same shared equation as results/factor_tw, GPP cells only, August, lambda_mono 0",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "archived_nrt_cube": "not used; GPP scale does not match the frozen cube",
+  "finished_at": "2026-12-10T00:25:12+08:00",
+  "runtime_s": 72.8
+}

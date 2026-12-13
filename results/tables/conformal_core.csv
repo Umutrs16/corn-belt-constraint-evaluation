@@ -1,0 +1,3 @@
+method,model,protocol,coverage,mean_width,coverage_gap,interval_score,q
+conformalized,core_noleak,mean_of_per_seed_metrics,0.9913606911447085,7305.336695236915,0.09136069114470839,7389.619996283146,1.6289579208316785
+raw_heteroscedastic,core_noleak,mean_of_per_seed_metrics,0.9215262778977681,4483.132454812226,0.021526277897768138,5432.52159461015,1.0

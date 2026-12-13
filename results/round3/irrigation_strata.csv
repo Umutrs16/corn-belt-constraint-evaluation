@@ -1,0 +1,9 @@
+irr_group,model,n_rows,rmse_mean,note
+10-50%,core,184,1234.9593106907869,missing census share is its own group; it is not coded as zero
+10-50%,matched_linear,184,1191.3013964011823,missing census share is its own group; it is not coded as zero
+<10%,core,414,1104.8550820394296,missing census share is its own group; it is not coded as zero
+<10%,matched_linear,414,989.603136092086,missing census share is its own group; it is not coded as zero
+>=50%,core,96,1312.7549458939905,missing census share is its own group; it is not coded as zero
+>=50%,matched_linear,96,1122.7479637742952,missing census share is its own group; it is not coded as zero
+missing,core,442,1197.6897861870375,missing census share is its own group; it is not coded as zero
+missing,matched_linear,442,1053.7456140625545,missing census share is its own group; it is not coded as zero

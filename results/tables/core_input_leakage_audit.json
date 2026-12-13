@@ -1,0 +1,32 @@
+{
+  "verdict": "situation_B_then_fixed",
+  "legacy_official": {
+    "rmse": 1287.22,
+    "r2": 0.647644,
+    "source": "gqs_sensitivity unweighted + ablation=no_graph",
+    "sample_weights": "uniform (gqs_mode=none)",
+    "gqs_covariate": "sample-specific GQS still concatenated in residual/unc heads",
+    "why_leak": "GQS=(P C A)^{1/3} and A uses same-year NASS harvested area"
+  },
+  "noleak_official": {
+    "rmse": 1215.877508367719,
+    "r2": 0.6862417506735105,
+    "mae": 966.497392512599,
+    "source": "cutoff_unweighted_core_preds.csv 08-01, ablation=core_unweighted",
+    "sample_weights": "uniform",
+    "gqs_covariate": "replaced with ones; P/C/A/CDL area/NASS area not in static tensor",
+    "static_input": [
+      "soc_5",
+      "ph_15",
+      "clay_15",
+      "sand_15",
+      "bd_15"
+    ],
+    "xgboost_input": "same temporal flatten + soil static; no GQS/P/C/A"
+  },
+  "cdl_l2": {
+    "2022_cdl_publication_date": "2023-01-30",
+    "source": "https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_ia22.htm",
+    "role": "ex-post crop mask for spatial aggregation; L2 availability leakage"
+  }
+}

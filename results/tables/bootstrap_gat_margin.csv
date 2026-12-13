@@ -1,0 +1,2 @@
+protocol,n,n_boot,rmse_diff_mean,rmse_diff_ci025,rmse_diff_ci975,p_rmse_a_better,model_a,model_b,point_delta_main_protocol,interpretation
+mean_of_per_seed_metrics_county_bootstrap,463,2000,-43.20990445075848,-109.19187400879282,20.040860662528306,0.916,Core+GQS-weight,Graph Extension,-43.54089166903418,Delta = RMSE(weighted Core) - RMSE(Graph). Negative means Graph worse. This isolates GAT given the same linear GQS weighting.

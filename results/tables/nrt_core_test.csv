@@ -1,0 +1,3 @@
+model,split,n,protocol,r2,r2_sd,rmse,rmse_sd,mae,mae_sd,nrmse,nrmse_sd,mape,mape_sd,product
+core,test,463,mean_of_per_seed_metrics,0.30698641119236647,0.08701884120341007,1803.3061947795384,116.34168599211753,1570.1480168891176,111.75835608204665,0.15856052887884833,0.010229654461882606,14.212697456846902,0.7681558159865995,nrt_non_gf
+core_official_gf,test,463,mean_of_per_seed_metrics,0.636,,1309.0,,,,,,,,gap_filled_table4

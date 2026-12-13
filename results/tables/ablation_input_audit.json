@@ -1,0 +1,24 @@
+{
+  "verdict": "loso_physics_clean_table4_not_fully_orthogonal",
+  "train_py_rule": "use_gqs=False disables both residual-head GQS covariate (ones) and sample weights",
+  "ablations": {
+    "temporal": {"use_gqs": false, "use_physics": false, "role": "clean"},
+    "core_unweighted": {"use_gqs": false, "use_physics": true, "role": "clean official Core"},
+    "core_weighted": {"use_gqs": true, "gqs_mode": "linear", "role": "legacy GQS covariate + weighting"},
+    "no_graph": {"use_gqs": true, "gqs_mode": "linear", "role": "legacy 1309"},
+    "full": {"use_gqs": true, "use_graph": true, "role": "legacy 1353"}
+  },
+  "time_extrapolation": {
+    "clean_chain": "Temporal 1413 (ablation=temporal) → Physics-Core 1216 (core_unweighted)",
+    "legacy_branch": "GQS-covariate+weight 1309 (no_graph) → +GAT 1353 (full)",
+    "do_not_write": "1216 → 1309 is not a pure weighting increment"
+  },
+  "loso_orthogonal": {
+    "source": "scripts/run_orthogonal_revision.py phase_loso",
+    "Temporal_1953": {"ablation": "temporal", "use_gqs": false, "clean": true},
+    "Physics_2701": {"ablation": "core_unweighted", "use_gqs": false, "clean": true},
+    "GQS_3103": {"ablation": "core_weighted", "use_gqs": true, "clean": false, "contains": "GQS covariate + linear weight"},
+    "Graph_3088": {"ablation": "full", "use_gqs": true, "clean": false},
+    "nebraska_physics_claim": "1953 → 2701 is a clean physics increment; no retrain required"
+  }
+}

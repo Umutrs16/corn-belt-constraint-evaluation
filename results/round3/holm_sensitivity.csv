@@ -1,0 +1,11 @@
+scope,year,cutoff,carbon,scheme,contrast,diff,ci025,ci975,share_boot_lt0,p_twosided,n,n_blocks,holm_p,family
+pooled,2023-2025,08-01,gpp,spatial,simple_T,-68.0105463993491,-106.3622867388947,-29.742604844526742,1.0,0.0,1136,30,0.0,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,gpp,spatial,simple_W,39.53871693750534,6.128184091012872,71.11042282750114,0.011,0.022,1136,30,0.132,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,gpp,spatial,marginal_T,-79.62685973801717,-107.58507749764463,-48.88051213795743,1.0,0.0,1136,30,0.0,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,gpp,spatial,marginal_W,27.922403598837263,4.7602398736438545,51.74194560599605,0.0075,0.015,1136,30,0.12,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,gpp,spatial,interaction,-23.232626677336157,-63.992860891408824,18.440256876034468,0.857,0.286,1136,30,1.0,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,apar,spatial,simple_T,13.370644349247414,-9.983127775461725,37.979660798279504,0.1635,0.327,1136,30,1.0,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,apar,spatial,simple_W,-5.663155802756137,-25.696896671905847,13.637372953557767,0.7015,0.597,1136,30,1.0,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,apar,spatial,marginal_T,29.95947647522007,6.12852942513886,51.764735504533775,0.009,0.018,1136,30,0.126,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,apar,spatial,marginal_W,10.925676323216521,-17.063443324582725,39.011466577570914,0.239,0.478,1136,30,1.0,"August pooled spatial effects, both carbon proxies, 10 tests"
+pooled,2023-2025,08-01,apar,spatial,interaction,33.177664251945316,-22.06033681473692,89.44320776173763,0.1325,0.265,1136,30,1.0,"August pooled spatial effects, both carbon proxies, 10 tests"

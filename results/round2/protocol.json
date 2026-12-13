@@ -1,0 +1,17 @@
+{
+  "name": "round2_extensions",
+  "locked_at": "2026-12-09T21:46:09+08:00",
+  "replaces_frozen_results": false,
+  "joint": "train the other five states in 2017-2021, early-stop on their 2022, test the held-out state in 2023-2025; August only; core, matched_linear, temporal",
+  "gate": "Y = b + a * sum C*[1-gT(1-fT)][1-gW(1-fW)]; g=1 open, g=0 shut, g=sigmoid(linear) learned; August frozen split",
+  "nrt": "GPP factorial on county_year_cutoff_nrt, train 2017-2020, early-stop 2021, test 2022, August",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "lambda_mono_joint": 0.1,
+  "lambda_mono_gate_and_nrt": 0.0,
+  "finished_at": "2026-12-09T21:53:56+08:00",
+  "runtime_s": 467.4
+}
